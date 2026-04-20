@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<a th:href="@{/attraction/add}">
+    <button>ADD</button>
+</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Location</th>
+        <th>Mô tả</th>
+        <th>Rating</th>
+        <th>Ảnh</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${#lists.isEmpty(attraction)}">
+        <td colspan="7">Không có dữ liệu</td>
+    </tr>
+
+    <tr th:each="a : ${attraction}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.location}"></td>
+        <td th:text="${a.description}"></td>
+        <td th:text="${a.rating}"></td>
+        <td th:text="${a.coverImage}"></td>
+        <td>
+            <a th:href="@{'/attraction/edit/' + ${a.id}}">
+                <button>Sửa</button>
+            </a>
+            <a th:href="@{'/attraction/delete/' + ${a.id}}"
+               onclick="return confirm('Bạn có muốn xóa không?')">
+                <button>Xóa</button>
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
